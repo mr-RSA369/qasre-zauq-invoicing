@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('content')
+<div class="topbar"><div><h1>{{ $customer->name }}</h1><div class="muted">{{ $customer->phone }} · {{ $customer->email }}</div></div><div class="actions"><a class="btn btn-secondary" href="{{ route('customers.edit',$customer) }}">Edit</a><a class="btn btn-primary" href="{{ route('invoices.create',['customer_id'=>$customer->id]) }}">New Invoice</a></div></div>
+<div class="card"><h3>Invoices</h3><table class="table"><thead><tr><th>Invoice</th><th>Date</th><th>Status</th><th class="right">Amount</th><th></th></tr></thead><tbody>@forelse($customer->invoices as $invoice)<tr><td>{{ $invoice->invoice_number }}</td><td>{{ $invoice->invoice_date->format('d M Y') }}</td><td>{{ ucfirst($invoice->status) }}</td><td class="right">PKR {{ number_format($invoice->grand_total,2) }}</td><td><a class="btn btn-secondary" href="{{ route('invoices.show',$invoice) }}">View</a></td></tr>@empty<tr><td colspan="5" class="muted">No invoices yet.</td></tr>@endforelse</tbody></table></div>
+@endsection

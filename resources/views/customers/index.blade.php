@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('content')
+<div class="topbar"><div><h1>Customers</h1><div class="muted">Manage customer records and enquiries</div></div><a class="btn btn-primary" href="{{ route('customers.create') }}">+ Add Customer</a></div>
+<div class="card"><form method="get" style="display:flex;gap:8px;margin-bottom:16px"><input class="input" name="search" value="{{ request('search') }}" placeholder="Search name, phone or CNIC"><button class="btn btn-primary">Search</button></form>
+<table class="table"><thead><tr><th>Customer</th><th>CNIC / ID</th><th>Phone</th><th>Email</th><th>Invoices</th><th></th></tr></thead><tbody>@forelse($customers as $customer)<tr><td><strong>{{ $customer->name }}</strong><br><span class="muted">{{ $customer->address }}</span></td><td>{{ $customer->cnic ?: '—' }}</td><td>{{ $customer->phone ?: '—' }}</td><td>{{ $customer->email ?: '—' }}</td><td>{{ $customer->invoices_count }}</td><td><div class="actions"><a class="btn btn-secondary" href="{{ route('invoices.create',['customer_id'=>$customer->id]) }}">New Invoice</a><a class="btn btn-secondary" href="{{ route('customers.edit',$customer) }}">Edit</a></div></td></tr>@empty<tr><td colspan="6" class="muted">No customers found.</td></tr>@endforelse</tbody></table>{{ $customers->links() }}</div>
+@endsection
